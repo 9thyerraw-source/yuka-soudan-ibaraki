@@ -1,0 +1,60 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const siteUrl = "https://yuka-soudan-ibaraki.jp";
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "工場の床相談室（茨城県西部）",
+      "serviceType": "工場・倉庫の床トラブル相談および現地調査手配の整理",
+      "areaServed": [
+        { "@type": "City", "name": "古河市" },
+        { "@type": "City", "name": "筑西市" },
+        { "@type": "City", "name": "常総市" },
+        { "@type": "City", "name": "坂東市" },
+        { "@type": "City", "name": "下妻市" },
+        { "@type": "City", "name": "結城市" },
+        { "@type": "City", "name": "桜川市" },
+        { "@type": "AdministrativeArea", "name": "茨城県西部" }
+      ],
+      "url": `${siteUrl}/`
+    })} />
+  </head>
+  <body class="bg-white text-slate-900 antialiased">
+    <header class="border-b">
+      <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+        <a href="/" class="font-bold text-base">工場の床相談室（茨城県西部）</a>
+        <nav class="flex items-center gap-4 text-sm">
+          <a href="/guides/ibaraki-west-floor-repair" class="hover:underline">ガイド</a>
+          <a href="/consult" class="bg-slate-900 text-white px-3 py-1.5 rounded">相談する</a>
+          <a href="/privacy" class="hover:underline">規約・方針</a>
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="border-t mt-16">
+      <div class="max-w-4xl mx-auto px-4 py-6 text-xs text-slate-500 flex flex-wrap justify-between gap-4">
+        <p>工法・工期・耐荷重・費用は協力施工業者による現地調査後に確定します。</p>
+        <div class="flex gap-4">
+          <a href="/consult" class="underline">相談フォーム</a>
+          <a href="/privacy" class="underline">プライバシーポリシー</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
