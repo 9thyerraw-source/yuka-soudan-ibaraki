@@ -1,0 +1,6 @@
+name = "yuka-soudan-ibaraki"
+pages_build_output_dir = "dist"
+
+[[r2_buckets]]
+binding = "PHOTOS_BUCKET"
+bucket_name = "yuka-soudan-photos"
