@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const guides = await getCollection("guides", ({ data }) => !data.draft);
+  return guides.map((entry) => ({
+    params: { slug: entry.id.replace(/\.md$/, "") },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={`${entry.data.title} | 工場の床相談室`} description={entry.data.description}>
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <p class="text-xs text-slate-500">対象エリア：{entry.data.area}</p>
+    <h1 class="text-2xl font-bold">{entry.data.title}</h1>
+    <article class="space-y-4 text-sm leading-relaxed text-slate-700">
+      <Content />
+    </article>
+
+    <section class="border-t pt-6 space-y-3 text-sm">
+      <h2 class="text-lg font-bold">よくある質問</h2>
+      <div>
+        <h3 class="font-semibold">Q. 土日や夜間の工事だけでも相談できますか？</h3>
+        <p class="text-slate-600">
+          ご相談いただけます。ただし稼働を止めない施工の可否や工法・工期・費用は、協力施工業者による現地調査後に確定します。
+        </p>
+      </div>
+      <div>
+        <h3 class="font-semibold">Q. 初期の相談段階で社名や連絡先を伏せることはできますか？</h3>
+        <p class="text-slate-600">
+          初期の条件照会では社名や連絡先をマスクしたメモで扱う運用を基本としています。現地調査へ進む際は同意と承認のうえでご案内します。
+        </p>
+      </div>
+    </section>
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "土日や夜間の工事だけでも相談できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ご相談いただけます。ただし稼働を止めない施工の可否や工法・工期・費用は、協力施工業者による現地調査後に確定します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "初期の相談段階で社名や連絡先を伏せることはできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "初期の条件照会では社名や連絡先をマスクしたメモで扱う運用を基本としています。現地調査へ進む際は同意と承認のうえでご案内します。"
+          }
+        }
+      ]
+    })} />
+
+    <div class="pt-4">
+      <a href="/consult" class="inline-block bg-slate-900 text-white px-5 py-3 rounded font-medium">
+        この症状について相談する
+      </a>
+    </div>
+  </main>
+</BaseLayout>
