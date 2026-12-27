@@ -1,0 +1,46 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const guides = (await getCollection("guides", ({ data }) => !data.draft));
+---
+
+<BaseLayout
+  title="工場の床相談室（茨城県西部）| 剥がれ・段差・油染みの相談窓口"
+  description="古河市・筑西市・常総市など茨城県西部の工場・倉庫向け床トラブル相談窓口。初期は匿名条件で整理し、承認後に現地調査へつなぎます。"
+>
+  <main class="max-w-4xl mx-auto px-4 py-12 space-y-10">
+    <section class="space-y-4">
+      <p class="text-xs font-semibold text-slate-500">茨城県西部（古河市・筑西市・常総市ほか）向け</p>
+      <h1 class="text-3xl font-bold leading-tight">
+        工場・倉庫の床トラブル、<br />まずは条件整理から。
+      </h1>
+      <p class="text-slate-600 leading-relaxed">
+        床の剥がれ・段差・油染み・ひび割れについて、稼働制約（土日・夜間・至急）を整理します。
+        初期段階は社名や連絡先を伏せた条件照会を基本とし、工法・工期・費用は現地調査後に確定します。
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/consult" class="bg-slate-900 text-white px-5 py-3 rounded font-medium">
+          相談フォームへ進む
+        </a>
+        <a href="/guides/ibaraki-west-floor-repair" class="border px-5 py-3 rounded font-medium">
+          症状別ガイドを読む
+        </a>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold">公開中のガイド</h2>
+      <ul class="space-y-2">
+        {guides.map((g) => (
+          <li class="border rounded p-4">
+            <a href={`/guides/${g.id.replace(/\.md$/, "")}`} class="font-semibold underline">
+              {g.data.title}
+            </a>
+            <p class="text-sm text-slate-600 mt-1">{g.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</BaseLayout>
