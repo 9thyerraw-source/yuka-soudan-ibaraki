@@ -1,0 +1,233 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const municipalities = [
+  "古河市",
+  "筑西市",
+  "常総市",
+  "坂東市",
+  "下妻市",
+  "結城市",
+  "桜川市",
+  "八千代町",
+  "境町",
+  "五霞町",
+  "その他（茨城県西部周辺）",
+];
+
+const symptoms = [
+  "剥がれ・めくれ",
+  "段差・目地欠損",
+  "油染み・ブリード",
+  "ひび割れ",
+  "粉塵・摩耗",
+  "滑り・熱水劣化",
+];
+---
+
+<BaseLayout
+  title="無料現地調査・床トラブル相談 | 工場の床相談室（茨城県西部）"
+  description="茨城県西部の工場・倉庫向け床トラブル相談フォーム。同意・免責を確認のうえ、市町村・症状・希望工期・写真（最大3枚）を送信できます。"
+>
+  <main class="max-w-2xl mx-auto px-4 py-10">
+    <h1 class="text-2xl font-bold mb-2">工場・倉庫の床トラブル相談フォーム</h1>
+    <p class="text-sm text-slate-600 mb-6">
+      茨城県西部（古河市・筑西市・常総市など）の稼働中・管理中施設向けの相談窓口です。
+      確認後、一次返信案や協力先打診メモは承認を経て取り扱います。
+    </p>
+
+    <form id="consult-form" class="space-y-5" enctype="multipart/form-data" novalidate>
+      <div class="hidden" aria-hidden="true">
+        <label for="website">Website</label>
+        <input id="website" type="text" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div>
+        <label for="municipality" class="block font-medium mb-1">市町村 *</label>
+        <select id="municipality" name="municipality" required class="w-full border rounded p-2.5 bg-white">
+          <option value="">選択してください</option>
+          {municipalities.map((m) => <option value={m}>{m}</option>)}
+        </select>
+      </div>
+
+      <fieldset>
+        <legend class="block font-medium mb-1">主な症状（複数選択可） *</legend>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+          {symptoms.map((s) => (
+            <label class="flex items-center gap-2 border rounded p-2.5 cursor-pointer">
+              <input type="checkbox" name="symptoms" value={s} />
+              <span>{s}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div>
+        <label for="schedule" class="block font-medium mb-1">希望工期・稼働制約 *</label>
+        <select id="schedule" name="schedule" required class="w-full border rounded p-2.5 bg-white">
+          <option value="weekend">土日・祝日のみ（平日稼働を止めない）</option>
+          <option value="night">夜間作業のみ</option>
+          <option value="urgent">至急（安全・事故リスクあり）</option>
+          <option value="budgeting">まずは概算・稟議用の診断希望</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="company_name" class="block font-medium mb-1">会社名・ご担当者名 *</label>
+        <input
+          id="company_name"
+          type="text"
+          name="company_name"
+          required
+          maxlength="120"
+          class="w-full border rounded p-2.5"
+          placeholder="例：〇〇製作所 施設管理課 山田"
+        />
+      </div>
+
+      <div>
+        <label for="email" class="block font-medium mb-1">返信先メールアドレス *</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          required
+          maxlength="160"
+          class="w-full border rounded p-2.5"
+          placeholder="yamada@example.co.jp"
+        />
+      </div>
+
+      <div>
+        <label for="photos" class="block font-medium mb-1">現場写真（最大3枚・各5MB以下・JPG/PNG/WebP）</label>
+        <input
+          id="photos"
+          type="file"
+          name="photos"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          class="w-full border rounded p-2"
+        />
+        <p class="text-xs text-slate-500 mt-1">
+          車両ナンバーや社名看板が写り込む場合は、送客メモ作成時にマスキング対象として扱います。
+        </p>
+      </div>
+
+      <div>
+        <label for="notes" class="block font-medium mb-1">補足（フォークリフト有無・油/熱水環境など）</label>
+        <textarea
+          id="notes"
+          name="notes"
+          rows="4"
+          maxlength="2000"
+          class="w-full border rounded p-2.5"
+          placeholder="例：走行帯に3mm以上の段差。月曜朝までに復旧したい。"
+        ></textarea>
+      </div>
+
+      <div class="space-y-2.5 border rounded p-4 bg-slate-50 text-sm">
+        <label class="flex items-start gap-2.5 cursor-pointer">
+          <input id="agree_privacy" type="checkbox" name="agree_privacy" value="yes" required class="mt-1" />
+          <span>
+            <a href="/privacy" class="underline font-medium">プライバシーポリシー</a>に同意します（連絡先・受付記録の取扱いに同意）。
+          </span>
+        </label>
+
+        <label class="flex items-start gap-2.5 cursor-pointer">
+          <input id="agree_sharing" type="checkbox" name="agree_sharing" value="yes" required class="mt-1" />
+          <span>
+            現地調査・見積り検討のため、必要な範囲で<strong>協力施工業者へ相談内容・写真を共有すること</strong>に同意します。
+            初期打診では社名・連絡先を伏せた条件照会を基本とします。
+          </span>
+        </label>
+      </div>
+
+      <div class="rounded border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-950 space-y-1">
+        <p class="font-semibold">免責事項</p>
+        <p>
+          工法・工期・耐荷重・費用は、提携または協力施工業者による現地調査後に確定します。
+          本窓口および事前整理は一般的な判断材料の提供を目的としており、施工可否や結果を保証・断定するものではありません。
+        </p>
+      </div>
+
+      <button
+        id="submit-btn"
+        type="submit"
+        class="w-full bg-slate-900 text-white py-3 rounded font-medium disabled:opacity-50"
+      >
+        同意のうえ相談内容を送信する
+      </button>
+
+      <p id="status" role="status" class="text-sm mt-2 text-slate-700"></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("consult-form") as HTMLFormElement;
+    const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
+    const statusEl = document.getElementById("status") as HTMLElement;
+    const MAX_FILES = 3;
+    const MAX_BYTES = 5 * 1024 * 1024;
+    const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.textContent = "";
+
+      const agreePrivacy = (document.getElementById("agree_privacy") as HTMLInputElement).checked;
+      const agreeSharing = (document.getElementById("agree_sharing") as HTMLInputElement).checked;
+      if (!agreePrivacy || !agreeSharing) {
+        statusEl.textContent = "送信前に、プライバシーポリシーおよび協力業者への情報共有への同意にチェックしてください。";
+        return;
+      }
+
+      const checkedSymptoms = [...form.querySelectorAll<HTMLInputElement>('input[name="symptoms"]:checked')].map(
+        (el) => el.value
+      );
+      if (checkedSymptoms.length === 0) {
+        statusEl.textContent = "主な症状を1つ以上選択してください。";
+        return;
+      }
+
+      const filesInput = document.getElementById("photos") as HTMLInputElement;
+      const files = filesInput.files ? [...filesInput.files] : [];
+      if (files.length > MAX_FILES) {
+        statusEl.textContent = "写真は最大3枚まで選択してください。";
+        return;
+      }
+      for (const f of files) {
+        if (!ALLOWED_TYPES.has(f.type) || f.size > MAX_BYTES) {
+          statusEl.textContent = "写真はJPG/PNG/WebP形式・各5MB以下で選択してください。";
+          return;
+        }
+      }
+
+      submitBtn.disabled = true;
+      statusEl.textContent = "送信中...";
+
+      try {
+        const fd = new FormData(form);
+        fd.delete("symptoms");
+        fd.set("symptoms_json", JSON.stringify(checkedSymptoms));
+        fd.set("consent_version", "2026-v1");
+
+        const res = await fetch("/api/inquiry", {
+          method: "POST",
+          body: fd,
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.inquiry_id) {
+          form.reset();
+          statusEl.textContent = `受付しました（受付ID: ${data.inquiry_id}）。内容を確認のうえご連絡します。`;
+        } else {
+          statusEl.textContent = data.error || "送信に失敗しました。入力内容をご確認のうえ再度お試しください。";
+        }
+      } catch {
+        statusEl.textContent = "通信エラーが発生しました。時間をおいて再度お試しください。";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</BaseLayout>
